@@ -1,0 +1,437 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RevDesk — Play the Reverse · Contrarian Trading Desk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            obsidian: '#0B0D10',
+            charcoal: '#14171D',
+            elevated: '#1B1F27',
+            well: '#0F1116',
+            ivory: '#F3F2ED',
+            slateMuted: '#98A1B3',
+            unoGreen: '#2D9A6C',
+            unoGreenSoft: '#4EC290',
+            unoYellow: '#D69F2A',
+            unoYellowSoft: '#ECC159',
+            unoOrange: '#D46936',
+            unoOrangeSoft: '#EA8B5C',
+            unoRed: '#C9444D',
+            unoRedSoft: '#E26E76',
+            unoGrey: '#70798C',
+            unoGreySoft: '#9CA5B8',
+            unoPurple: '#8F6BD0',
+            unoPurpleSoft: '#B294E8'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* ==========================================================================
+       REVDESK — MATTE OBSIDIAN, CHARCOAL & MINIMALIST UNO CARD STYLING
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0B0D10;
+    }
+
+    body {
+      background-color: #0B0D10;
+      color: #F3F2ED;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Uno Card Inner Oval Watermark */
+    .uno-oval {
+      position: absolute;
+      inset: 14px 10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(243, 242, 237, 0.075);
+      transform: rotate(-22deg) scale(1.08, 0.82);
+      pointer-events: none;
+    }
+
+    .uno-card {
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .uno-card:hover,
+    .uno-card.selected {
+      transform: translateY(-2px);
+    }
+
+    /* Custom Matte Range Sliders */
+    input[type="range"].matte-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: #242933;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].matte-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #F3F2ED;
+      border: 2px solid #0B0D10;
+      cursor: pointer;
+    }
+    input[type="range"].matte-slider::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #F3F2ED;
+      border: 2px solid #0B0D10;
+      cursor: pointer;
+    }
+
+    /* Subtle Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262C37;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3A4252;
+    }
+
+    /* Spinner & Typing Dots */
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid #ECC159;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #98A1B3;
+      animation: pulseDot 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulseDot {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Markdown Rendering Inside Gemini Chat */
+    .md-content p { margin-bottom: 0.6rem; line-height: 1.55; }
+    .md-content p:last-child { margin-bottom: 0; }
+    .md-content strong { color: #F3F2ED; font-weight: 700; }
+    .md-content em { color: #D4D8E2; font-style: italic; }
+    .md-content h1, .md-content h2, .md-content h3 {
+      color: #F3F2ED;
+      font-weight: 700;
+      margin-top: 0.85rem;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+    .md-content h3 { font-size: 0.92rem; }
+    .md-content h2 { font-size: 0.98rem; }
+    .md-content ul, .md-content ol {
+      margin: 0.45rem 0 0.65rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .md-content ul { list-style-type: disc; }
+    .md-content ol { list-style-type: decimal; }
+    .md-content li { line-height: 1.5; }
+    .md-content code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82em;
+      background: #0B0D10;
+      border: 1px solid #262C37;
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      color: #ECC159;
+    }
+    .md-content pre {
+      background: #0B0D10;
+      border: 1px solid #262C37;
+      border-radius: 10px;
+      padding: 0.75rem;
+      overflow-x: auto;
+      margin: 0.6rem 0;
+    }
+    .md-content pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #E5E7EB;
+    }
+    .md-content .md-table-wrap {
+      overflow-x: auto;
+      margin: 0.6rem 0;
+      border: 1px solid #262C37;
+      border-radius: 8px;
+    }
+    .md-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .md-content th {
+      background: #0F1116;
+      color: #F3F2ED;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.45rem 0.6rem;
+      border-bottom: 1px solid #262C37;
+      white-space: nowrap;
+    }
+    .md-content td {
+      padding: 0.45rem 0.6rem;
+      border-bottom: 1px solid #1F242E;
+      color: #D1D5DB;
+    }
+    .md-content tr:last-child td { border-bottom: none; }
+
+    /* Drawer Transitions */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-ivory selection:bg-ivory selection:text-obsidian">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-obsidian/95 backdrop-blur-md border-b border-[#222731]">
+    <div class="max-w-[1480px] mx-auto px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2.5 flex-wrap">
+
+      <!-- Brand: Tilted Uno Reverse Card Icon + Wordmark -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="w-9 h-9 flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <g transform="rotate(-10 20 20)">
+              <rect x="8" y="4" width="24" height="32" rx="4.5" fill="#14171D" stroke="#F3F2ED" stroke-width="1.9" />
+              <ellipse cx="20" cy="20" rx="8.6" ry="12.6" transform="rotate(24 20 20)" fill="none" stroke="#F3F2ED" stroke-width="1.1" stroke-opacity="0.34" />
+              <path d="M15.2 18.8 C15.2 14.9 18.2 13.4 21.8 14.1 L21.8 11.9 L25.8 15.2 L21.8 18.3 L21.8 16.3 C19.4 15.9 17.6 16.9 17.5 18.8 Z" fill="#4EC290" />
+              <path d="M24.8 21.2 C24.8 25.1 21.8 26.6 18.2 25.9 L18.2 28.1 L14.2 24.8 L18.2 21.7 L18.2 23.7 C20.6 24.1 22.4 23.1 22.5 21.2 Z" fill="#ECC159" />
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="text-[17px] sm:text-[18px] font-extrabold tracking-tight text-ivory leading-none">RevDesk</div>
+          <div class="text-[9px] sm:text-[9.5px] font-bold tracking-[0.13em] uppercase text-slateMuted mt-1">Play the Reverse · Contrarian Trading Desk</div>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Live VIX / TLT Macro Fear Gauge Pill -->
+        <button type="button" id="fearPillBtn"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal border border-[#303746] hover:bg-elevated text-[11.5px] font-mono transition"
+          title="Open True Fear Gauge settings">
+          <span id="fearDot" class="w-2 h-2 rounded-full shrink-0 bg-unoYellow"></span>
+          <span>VIX <strong id="hdrVix" class="text-ivory">23.81</strong></span>
+          <span class="text-[#3A4150]">|</span>
+          <span>TLT <strong id="hdrTlt" class="text-ivory">$81.27</strong></span>
+          <span class="hidden sm:inline text-[#3A4150]">|</span>
+          <span id="hdrGateLabel" class="hidden sm:inline font-bold text-unoYellowSoft">YELLOW: LATE PANIC</span>
+        </button>
+
+        <!-- Refresh All -->
+        <button type="button" id="refreshAllBtn"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal border border-[#2D3442] hover:bg-elevated hover:border-[#495266] text-ivory text-xs font-semibold transition disabled:opacity-50"
+          title="Refresh quotes for entire deck">
+          <span>&#8635;</span>
+          <span class="hidden sm:inline">Refresh All</span>
+        </button>
+
+        <!-- Ask Gemini Toggle -->
+        <button type="button" id="toggleGeminiBtn"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-ivory text-obsidian border border-ivory text-xs font-bold transition hover:opacity-90"
+          title="Toggle Ask Gemini Copilot">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+          </svg>
+          <span>Ask Gemini</span>
+        </button>
+
+        <!-- Desk Settings -->
+        <button type="button" id="openSettingsBtn"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal border border-[#2D3442] hover:bg-elevated hover:border-[#495266] text-ivory text-xs font-semibold transition"
+          title="Desk Settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" stroke-linecap="round" />
+          </svg>
+          <span class="hidden md:inline">Desk Settings</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet View Switcher (< lg) -->
+    <div class="lg:hidden border-t border-[#1E232D] bg-obsidian/95 px-3.5 py-2">
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-well border border-[#222731]">
+        <button type="button" id="mobTabDesk"
+          class="py-2 rounded-lg text-xs font-bold transition bg-ivory text-obsidian flex items-center justify-center gap-1.5">
+          <span>⇄</span>
+          <span>Desk &amp; Deck</span>
+        </button>
+        <button type="button" id="mobTabGemini"
+          class="py-2 rounded-lg text-xs font-bold transition text-slateMuted hover:text-ivory flex items-center justify-center gap-1.5">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+          </svg>
+          <span>Ask Gemini</span>
+          <span id="mobChatCount" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-[#222731] text-slateMuted">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ADAPTIVE 2-COLUMN WORKSPACE ==================== -->
+  <div class="max-w-[1480px] mx-auto px-3.5 sm:px-5 pt-4 pb-12">
+    <div id="workspaceLayout" class="flex flex-col lg:flex-row items-start gap-5">
+
+      <!-- ==================== LEFT / MAIN COLUMN: DESK & DECK ==================== -->
+      <main id="deskColumn" class="w-full min-w-0 flex-1 flex flex-col gap-5">
+
+        <!-- 1. ZERO-FRICTION TICKER ADDITION BAR -->
+        <section>
+          <form id="dealForm" class="flex flex-col sm:flex-row gap-2.5 items-stretch">
+            <div class="relative flex-1">
+              <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#667085] pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round" />
+              </svg>
+              <input
+                id="dealInput"
+                type="text"
+                placeholder="Add ticker (e.g. VIG, OKLO, PLTR) — auto-fetches price &amp; grades..."
+                autocomplete="off"
+                class="w-full bg-charcoal border border-[#2D3442] focus:border-[#7B869C] focus:bg-elevated rounded-2xl py-3 pl-10 pr-4 text-sm text-ivory placeholder-[#667085] outline-none transition"
+              />
+            </div>
+            <button type="submit" id="dealBtn"
+              class="bg-ivory text-obsidian hover:opacity-90 active:scale-[0.98] disabled:opacity-50 rounded-2xl px-5 py-3 text-sm font-extrabold transition whitespace-nowrap inline-flex items-center justify-center gap-1.5">
+              <span>+ Add &amp; Analyze</span>
+            </button>
+          </form>
+
+          <!-- Clean Inline Status / Loading / Error Banner -->
+          <div id="statusBanner" class="hidden mt-3 px-4 py-3 rounded-2xl bg-elevated border border-[#303746] text-[13px] flex items-center justify-between gap-3 flex-wrap" role="status" aria-live="polite">
+            <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
+              <div id="statusSpinner" class="spinner"></div>
+              <span id="statusText">Fetching live price &amp; news...</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="retryBtn" class="hidden px-2.5 py-1 rounded-lg bg-charcoal border border-[#353D4D] text-xs font-semibold hover:bg-well transition">Retry</button>
+              <button type="button" id="dismissStatusBtn" class="px-2 py-1 rounded-lg bg-charcoal border border-[#353D4D] text-xs text-slateMuted hover:text-ivory transition">✕</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MINIMALIST UNO CARD WATCHLIST DECK -->
+        <section class="bg-charcoal border border-[#222731] rounded-[20px] p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase tracking-[0.11em] text-slateMuted">Watchlist Deck (<span id="deckCount">6</span> Cards)</span>
+              <span class="text-xs text-[#667085]">Tap a card for strategy</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap" id="sortGroup">
+              <button type="button" class="sort-pill px-3 py-1 rounded-full text-[11px] font-bold border transition bg-ivory text-obsidian border-ivory" data-sort="urgency">By Urgency</button>
+              <button type="button" class="sort-pill px-3 py-1 rounded-full text-[11px] font-bold border transition bg-well text-slateMuted border-[#222731] hover:text-ivory" data-sort="color">By Color</button>
+              <button type="button" class="sort-pill px-3 py-1 rounded-full text-[11px] font-bold border transition bg-well text-slateMuted border-[#222731] hover:text-ivory" data-sort="alpha">A–Z</button>
+            </div>
+          </div>
+
+          <!-- Compact Legend -->
+          <div class="flex items-center justify-between gap-2 flex-wrap px-3 py-2 rounded-xl bg-well border border-[#1E232D] mb-4 text-[11px]">
+            <div class="flex items-center gap-3 flex-wrap font-semibold">
+              <span class="inline-flex items-center gap-1.5 text-unoGreenSoft"><span class="w-2 h-2 rounded-[2px] bg-unoGreen"></span>⇄ Confirmed</span>
+              <span class="inline-flex items-center gap-1.5 text-unoYellowSoft"><span class="w-2 h-2 rounded-[2px] bg-unoYellow"></span>⇄ Imminent / Pivot</span>
+              <span class="inline-flex items-center gap-1.5 text-unoRedSoft"><span class="w-2 h-2 rounded-[2px] bg-unoRed"></span>⊘ Exit / Dist.</span>
+              <span class="inline-flex items-center gap-1.5 text-unoGreySoft"><span class="w-2 h-2 rounded-[2px] bg-unoGrey"></span>— Hold</span>
+            </div>
+            <span class="text-[10.5px] text-[#667085]">Edge shading scales with conviction</span>
+          </div>
+
+          <div id="deckGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- 3. INSTANT STRATEGY COMMAND PANEL -->
+        <section id="commandPanel" class="flex flex-col gap-4">
+
+          <!-- Top Verdict Banner -->
+          <div id="verdictBanner" class="rounded-[20px] p-4 sm:p-5 border-[1.5px] border-[#303746] relative overflow-hidden transition-colors">
+            <div class="flex items-start justify-between gap-4 flex-wrap">
+              <div>
+                <div class="flex items-baseline gap-2.5 flex-wrap">
+                  <span id="vTicker" class="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-ivory leading-none">BTDR</span>
+                  <span id="vCompany" class="text-sm text-slateMuted font-semibold">Bitdeer Technologies</span>
+                  <span id="vSector" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#C2C8D4] bg-obsidian/60 border border-ivory/10">AI Compute / Miners</span>
+                </div>
+
+                <div class="flex items-center gap-2.5 flex-wrap mt-2.5">
+                  <!-- Quick-Edit Price Button -->
+                  <button type="button" id="priceEditBtn"
+                    class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-obsidian/60 border border-ivory/15 hover:border-ivory/40 transition"
+                    title="Click to quick-edit price">
+                    <span id="vPrice" class="text-lg font-extrabold font-mono text-ivory">$3.10</span>
+                    <span id="vChg" class="text-xs font-bold font-mono text-unoGreenSoft">+1.64%</span>
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#667085]">
+                      <path d="M12 20h9" stroke-linecap="round" />
+                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+
+                  <!-- Inline Quick-Edit Price Form -->
+                  <form id="inlinePriceForm" class="hidden inline-flex items-center gap-1.5 bg-well border border-[#7B869C] rounded-xl px-2.5 py-1">
+                    <span class="font-mono text-slateMuted text-sm">$</span>
+                    <input id="inlinePriceInput" type="number" step="0.01" min="0.01" class="w-20 bg-transparent text-ivory font-mono text-sm font-bold outline-none" />
+                    <button type="submit" class="bg-ivory text-obsidian rounded-md px-2 py-0.5 text-[11px] font-extrabold">Save</button>
+                    <button type="button" id="inline
